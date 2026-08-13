@@ -3,14 +3,8 @@ import { html } from "simple-html-template-tag";
 
 import type { Star } from "./convertCatalogToJson.js";
 
-const stars: Star[] = JSON.parse(
-  await fs.readFile("gen/catalog.json", {
-    encoding: "utf8",
-  }),
-);
-
 const width = 1920;
-const hight = 1080;
+const height = 1080;
 
 // Focal length of the perspective camera, in pixels. Larger values narrow the
 // field of view (more zoomed in / less distortion near the edges).
@@ -86,7 +80,7 @@ function project(star: Star) {
 
   return {
     x: width / 2 + (rightComponent / depth) * focalLength,
-    y: hight / 2 - (upComponent / depth) * focalLength,
+    y: height / 2 - (upComponent / depth) * focalLength,
   };
 }
 
@@ -105,22 +99,32 @@ function magnitudeToRadius(visualMagnitude: number | undefined) {
 function renderStar(star: Star) {
   const position = project(star);
   if (position === undefined) {
-    return "";
+    return null;
   }
 
   const radius = magnitudeToRadius(star.visualMagnitude);
 
-  return html`<circle cx="${position.x}" cy="${position.y}" r="${radius}" fill="white">
-    <title>HR ${star.harvardRevisedNumber}</title>
-  </circle>`;
+  return html`
+    <circle cx="${position.x}" cy="${position.y}" r="${radius}" fill="white">
+      <title>HR ${star.harvardRevisedNumber}${star.name ? " - " + star.name : null}</title>
+    </circle>
+  `;
 }
+
+const stars: Star[] = JSON.parse(await fs.readFile("gen/catalog.json", { encoding: "utf8" }));
 
 await fs.writeFile(
   "gen/sky.html",
   "<!DOCTYPE html>\n" +
     html`<html>
       <body style="background: black;">
-        <svg viewBox="0 0 ${width} ${hight}" width="${width}" hight="${hight}">
+        <svg
+          viewBox="0 0 ${width} ${height}"
+          width="${width}"
+          height="${height}"
+          style="position: fixed; inset: 0; width: 100vw; height: 100vh;"
+          preserveAspectRatio="xMidYMid meet"
+        >
           ${stars.map(renderStar)}
         </svg>
       </body>
