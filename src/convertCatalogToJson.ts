@@ -1,27 +1,88 @@
 import fs from "node:fs/promises";
 
-const brightStarCatalogText = await fs.readFile("yale-bright-star-catalog/catalog", {
+const brightStarCatalogText = await fs.readFile("yale-bright-star-catalog/catalog.txt", {
   encoding: "utf8",
 });
 
 const stars = brightStarCatalogText.split("\n").map((line) => {
   const bytes = (first: number, last = first) => line.slice(first - 1, last).trim();
+  const int = (first: number, last = first) => {
+    const value = bytes(first, last);
+    return value === "" ? null : parseInt(value, 10);
+  };
+  const float = (first: number, last = first) => {
+    const value = bytes(first, last);
+    return value === "" ? null : parseFloat(value);
+  };
 
   return {
     harvardRevisedNumber: parseInt(bytes(1, 4)),
     name: bytes(5, 14),
-    // ...
+    durchmusterungIdentification: bytes(15, 25),
+    henryDraperCatalogNumber: int(26, 31),
+    saoCatalogNumber: int(32, 37),
+    fk5Number: int(38, 41),
+    infraredFlag: bytes(42, 42),
+    infraredReferenceFlag: bytes(43, 43),
+    multipleStarCode: bytes(44, 44),
+    adsDesignation: bytes(45, 49),
+    adsComponents: bytes(50, 51),
+    variableStarId: bytes(52, 60),
     ra: {
       b1900: {
-        hours: parseInt(bytes(61, 62)),
-        minutes: parseInt(bytes(63, 64)),
-        seconds: parseFloat(bytes(65, 68)),
+        hours: int(61, 62),
+        minutes: int(63, 64),
+        seconds: float(65, 68),
       },
       j2000: {
-        // ...
+        hours: int(76, 77),
+        minutes: int(78, 79),
+        seconds: float(80, 83),
       },
     },
-    // ...
+    dec: {
+      b1900: {
+        sign: bytes(69, 69),
+        degrees: int(70, 71),
+        arcminutes: int(72, 73),
+        arcseconds: int(74, 75),
+      },
+      j2000: {
+        sign: bytes(84, 84),
+        degrees: int(85, 86),
+        arcminutes: int(87, 88),
+        arcseconds: int(89, 90),
+      },
+    },
+    galacticLongitude: float(91, 96),
+    galacticLatitude: float(97, 102),
+    visualMagnitude: float(103, 107),
+    visualMagnitudeCode: bytes(108, 108),
+    visualMagnitudeUncertaintyFlag: bytes(109, 109),
+    bMinusV: float(110, 114),
+    bMinusVUncertaintyFlag: bytes(115, 115),
+    uMinusB: float(116, 120),
+    uMinusBUncertaintyFlag: bytes(121, 121),
+    rMinusI: float(122, 126),
+    rMinusISystemCode: bytes(127, 127),
+    spectralType: bytes(128, 147),
+    spectralTypeCode: bytes(148, 148),
+    properMotion: {
+      ra: float(149, 154),
+      dec: float(155, 160),
+    },
+    parallaxCode: bytes(161, 161),
+    parallax: float(162, 166),
+    radialVelocity: int(167, 170),
+    radialVelocityComment: bytes(171, 174),
+    rotationalVelocityLimitCharacters: bytes(175, 176),
+    rotationalVelocity: int(177, 179),
+    rotationalVelocityUncertaintyFlag: bytes(180, 180),
+    magnitudeDifference: float(181, 184),
+    separation: float(185, 190),
+    multipleComponentIds: bytes(191, 194),
+    multipleComponentCount: int(195, 196),
+    hasNote: bytes(197, 197) === "*",
   };
 });
 
