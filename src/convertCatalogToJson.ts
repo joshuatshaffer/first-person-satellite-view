@@ -5,19 +5,15 @@ const brightStarCatalogText = await fs.readFile("yale-bright-star-catalog/catalo
 });
 
 const stars = brightStarCatalogText.split("\n").map((line) => {
-  const bytes = (first: number, last = first) => line.slice(first - 1, last).trim();
-  const int = (first: number, last = first) => {
-    const value = bytes(first, last);
-    return value === "" ? null : parseInt(value, 10);
-  };
-  const float = (first: number, last = first) => {
-    const value = bytes(first, last);
-    return value === "" ? null : parseFloat(value);
-  };
-  const sign = (first: number, last = first) => {
-    const value = bytes(first, last);
-    return value === "-" ? -1 : +1;
-  };
+  const parseField =
+    <T>(parse: (value: string) => T) =>
+    (firstByte: number, lastByte = firstByte) =>
+      parse(line.slice(firstByte - 1, lastByte).trim());
+
+  const bytes = parseField((x) => x);
+  const int = parseField((value) => (value === "" ? null : parseInt(value, 10)));
+  const float = parseField((value) => (value === "" ? null : parseFloat(value)));
+  const sign = parseField((value) => (value === "-" ? -1 : +1));
 
   return {
     harvardRevisedNumber: parseInt(bytes(1, 4)),
@@ -97,11 +93,13 @@ const brightStarNotesText = await fs.readFile("yale-bright-star-catalog/notes.tx
 });
 
 for (const line of brightStarNotesText.split("\n")) {
-  const bytes = (first: number, last = first) => line.slice(first - 1, last).trim();
-  const int = (first: number, last = first) => {
-    const value = bytes(first, last);
-    return value === "" ? null : parseInt(value, 10);
-  };
+  const parseField =
+    <T>(parse: (value: string) => T) =>
+    (firstByte: number, lastByte = firstByte) =>
+      parse(line.slice(firstByte - 1, lastByte).trim());
+
+  const bytes = parseField((x) => x);
+  const int = parseField((value) => (value === "" ? null : parseInt(value, 10)));
 
   const harvardRevisedNumber = parseInt(bytes(2, 5));
 
