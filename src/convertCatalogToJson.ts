@@ -82,9 +82,31 @@ const stars = brightStarCatalogText.split("\n").map((line) => {
     separation: float(185, 190),
     multipleComponentIds: bytes(191, 194),
     multipleComponentCount: int(195, 196),
-    hasNote: bytes(197, 197) === "*",
+    notes: [] as { count: number | null; category: string; remark: string }[],
   };
 });
+
+const starsByHarvardRevisedNumber = new Map(stars.map((star) => [star.harvardRevisedNumber, star]));
+
+const brightStarNotesText = await fs.readFile("yale-bright-star-catalog/notes.txt", {
+  encoding: "utf8",
+});
+
+for (const line of brightStarNotesText.split("\n")) {
+  const bytes = (first: number, last = first) => line.slice(first - 1, last).trim();
+  const int = (first: number, last = first) => {
+    const value = bytes(first, last);
+    return value === "" ? null : parseInt(value, 10);
+  };
+
+  const harvardRevisedNumber = parseInt(bytes(2, 5));
+
+  starsByHarvardRevisedNumber.get(harvardRevisedNumber)?.notes.push({
+    count: int(6, 7),
+    category: bytes(8, 11),
+    remark: bytes(13, 132),
+  });
+}
 
 await fs.mkdir("gen", { recursive: true });
 await fs.writeFile("gen/catalog.json", JSON.stringify(stars, null, 2));
