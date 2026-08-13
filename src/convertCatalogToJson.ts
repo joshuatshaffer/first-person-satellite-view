@@ -10,13 +10,13 @@ const stars = brightStarCatalogText.split("\n").map((line) => {
     (firstByte: number, lastByte = firstByte) =>
       parse(line.slice(firstByte - 1, lastByte).trim());
 
-  const bytes = parseField((x) => x);
-  const int = parseField((value) => (value === "" ? null : parseInt(value, 10)));
-  const float = parseField((value) => (value === "" ? null : parseFloat(value)));
+  const bytes = parseField((x) => x || undefined);
+  const int = parseField((value) => (value === "" ? undefined : parseInt(value, 10)));
+  const float = parseField((value) => (value === "" ? undefined : parseFloat(value)));
   const sign = parseField((value) => (value === "-" ? -1 : +1));
 
   return {
-    harvardRevisedNumber: parseInt(bytes(1, 4)),
+    harvardRevisedNumber: int(1, 4),
     name: bytes(5, 14),
     durchmusterungIdentification: bytes(15, 25),
     henryDraperCatalogNumber: int(26, 31),
@@ -82,7 +82,11 @@ const stars = brightStarCatalogText.split("\n").map((line) => {
     separation: float(185, 190),
     multipleComponentIds: bytes(191, 194),
     multipleComponentCount: int(195, 196),
-    notes: [] as { count: number | null; category: string; remark: string }[],
+    notes: [] as {
+      count: number | undefined;
+      category: string | undefined;
+      remark: string | undefined;
+    }[],
   };
 });
 
@@ -98,10 +102,10 @@ for (const line of brightStarNotesText.split("\n")) {
     (firstByte: number, lastByte = firstByte) =>
       parse(line.slice(firstByte - 1, lastByte).trim());
 
-  const bytes = parseField((x) => x);
-  const int = parseField((value) => (value === "" ? null : parseInt(value, 10)));
+  const bytes = parseField((x) => x || undefined);
+  const int = parseField((value) => (value === "" ? undefined : parseInt(value, 10)));
 
-  const harvardRevisedNumber = parseInt(bytes(2, 5));
+  const harvardRevisedNumber = int(2, 5);
 
   starsByHarvardRevisedNumber.get(harvardRevisedNumber)?.notes.push({
     count: int(6, 7),
