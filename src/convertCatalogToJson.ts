@@ -14,6 +14,10 @@ const stars = brightStarCatalogText.split("\n").map((line) => {
     const value = bytes(first, last);
     return value === "" ? null : parseFloat(value);
   };
+  const sign = (first: number, last = first) => {
+    const value = bytes(first, last);
+    return value === "-" ? -1 : +1;
+  };
 
   return {
     harvardRevisedNumber: parseInt(bytes(1, 4)),
@@ -42,13 +46,13 @@ const stars = brightStarCatalogText.split("\n").map((line) => {
     },
     dec: {
       b1900: {
-        sign: bytes(69, 69),
+        sign: sign(69, 69),
         degrees: int(70, 71),
         arcminutes: int(72, 73),
         arcseconds: int(74, 75),
       },
       j2000: {
-        sign: bytes(84, 84),
+        sign: sign(84, 84),
         degrees: int(85, 86),
         arcminutes: int(87, 88),
         arcseconds: int(89, 90),
