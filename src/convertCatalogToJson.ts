@@ -1,5 +1,13 @@
 import fs from "node:fs/promises";
 
+export interface StarNote {
+  count: number | undefined;
+  category: string | undefined;
+  remark: string | undefined;
+}
+
+export type Star = (typeof stars)[number];
+
 const brightStarCatalogText = await fs.readFile("yale-bright-star-catalog/catalog.txt", {
   encoding: "utf8",
 });
@@ -82,11 +90,7 @@ const stars = brightStarCatalogText.split("\n").map((line) => {
     separation: float(185, 190),
     multipleComponentIds: bytes(191, 194),
     multipleComponentCount: int(195, 196),
-    notes: [] as {
-      count: number | undefined;
-      category: string | undefined;
-      remark: string | undefined;
-    }[],
+    notes: [] as StarNote[],
   };
 });
 

@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+dependencies:
+  simple-html-template-tag:
+    specifier: 0.0.5
+    version: 0.0.5
+
 devDependencies:
   '@types/node':
     specifier: 26.2.0
@@ -688,6 +693,10 @@ packages:
       '@oxfmt/binding-win32-ia32-msvc': 0.63.0
       '@oxfmt/binding-win32-x64-msvc': 0.63.0
     dev: true
+
+  /simple-html-template-tag@0.0.5:
+    resolution: {integrity: sha512-XWkktHcStdbv3OTq+jI1kJrI5eR0MTVi/v0/HoAREuvOWUaJk4OmAEcVN4t9hZx2lRnGvUtYXYEPyyupLBpSiw==}
+    dev: false
 
   /tinypool@2.1.0:
     resolution: {integrity: sha512-Pugqs6M0m7Lv1I7FtxN4aoyToKg1C4tu+/381vH35y8oENM/Ai7f7C4StcoK4/+BSw9ebcS8jRiVrORFKCALLw==}
