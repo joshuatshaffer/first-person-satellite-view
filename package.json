@@ -1,15 +1,15 @@
 {
   "type": "module",
   "scripts": {
-    "start": "tsx src/convertCatalogToJson.ts && tsx src/renderSkySvg.ts"
+    "start": "oxnode src/convertCatalogToJson.ts && oxnode src/renderSkySvg.ts"
   },
   "dependencies": {
     "simple-html-template-tag": "0.0.5"
   },
   "devDependencies": {
+    "@oxc-node/cli": "^1.0.3",
     "@types/node": "26.2.0",
     "oxfmt": "0.63.0",
-    "tsx": "4.23.12",
     "typescript": "7.0.2"
   }
 }
