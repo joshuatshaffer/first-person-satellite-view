@@ -46,7 +46,7 @@ export function makeStarBackground(store: Store) {
     }
 
     const position = lookAnglesToPosition(
-      { azimuth: raToRadians(star), elevation: decToRadians(star) },
+      { azimuth: -raToRadians(star), elevation: decToRadians(star) },
       radii.star,
     );
 
@@ -91,7 +91,7 @@ export function makeStarBackground(store: Store) {
 
       root.rotation.set(
         observerGd.latitude - Math.PI / 2,
-        localSiderealTime + Math.PI,
+        -(localSiderealTime + Math.PI),
         0,
         "XYZ",
       );
