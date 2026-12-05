@@ -7,6 +7,7 @@ import {
 } from "three";
 import { Store } from "../jotai-types";
 import { lookAnglesToPosition } from "../lookAnglesToPosition";
+import { degToRad } from "../rotations";
 import { radii } from "../scenePositions";
 import { observerGdAtom } from "../settings";
 import { timeAtom } from "../Time";
@@ -29,7 +30,7 @@ function decToRadians(star: Star) {
   const totalDegrees =
     (sign ?? 1) *
     ((degrees ?? 0) + (arcminutes ?? 0) / 60 + (arcseconds ?? 0) / 3600);
-  return (totalDegrees / 180) * Math.PI;
+  return degToRad(totalDegrees);
 }
 
 const smallestVisualMagnitudeRadius = 0.5;
@@ -63,12 +64,10 @@ export function makeStarBackground(store: Store) {
       radii.star,
     );
 
-    const temperatureKelvin =
+    const color =
       star.bMinusV === undefined
-        ? 5772
-        : bMinusVToTemperatureKelvin(star.bMinusV);
-
-    const color = blackBodyTemperatureToRgb(temperatureKelvin);
+        ? { r: 1, g: 1, b: 1 }
+        : blackBodyTemperatureToRgb(bMinusVToTemperatureKelvin(star.bMinusV));
 
     positions.push(position.x, position.y, position.z);
     colors.push(color.r, color.g, color.b);
