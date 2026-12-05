@@ -29,6 +29,8 @@ function decToRadians(star: Star) {
 
 const smallestVisualMagnitudeRadius = 0.5;
 const largestVisualMagnitudeRadius = 4;
+const minBlackBodyTemperatureKelvin = 1000;
+const maxBlackBodyTemperatureKelvin = 40000;
 
 /** Maps visual magnitude to a circle radius, brighter stars being larger. */
 function magnitudeToRadius(visualMagnitude: number | undefined) {
@@ -45,6 +47,53 @@ function magnitudeToRadius(visualMagnitude: number | undefined) {
   );
 }
 
+/**
+ * Estimates stellar effective temperature (K) from B-V color index.
+ * Uses Ballesteros' approximation for main-sequence stars.
+ */
+function bMinusVToTemperatureKelvin(bMinusV: number | undefined) {
+  if (bMinusV === undefined) {
+    return 5772;
+  }
+
+  const temperature =
+    4600 * (1 / (0.92 * bMinusV + 1.7) + 1 / (0.92 * bMinusV + 0.62));
+
+  return Math.max(
+    minBlackBodyTemperatureKelvin,
+    Math.min(maxBlackBodyTemperatureKelvin, temperature),
+  );
+}
+
+/** Converts black-body temperature in Kelvin to normalized RGB (0..1). */
+function blackBodyTemperatureToRgb(temperatureKelvin: number) {
+  // Common empirical approximation for visible black-body color.
+  const temp = temperatureKelvin / 100;
+
+  const red =
+    temp <= 66 ? 255 : 329.698727446 * Math.max(0, temp - 60) ** -0.1332047592;
+
+  const green =
+    temp <= 66
+      ? 99.4708025861 * Math.log(Math.max(temp, 1)) - 161.1195681661
+      : 288.1221695283 * Math.max(0, temp - 60) ** -0.0755148492;
+
+  const blue =
+    temp >= 66
+      ? 255
+      : temp <= 19
+        ? 0
+        : 138.5177312231 * Math.log(temp - 10) - 305.0447927307;
+
+  const clampByte = (x: number) => Math.max(0, Math.min(255, x));
+
+  return {
+    r: clampByte(red) / 255,
+    g: clampByte(green) / 255,
+    b: clampByte(blue) / 255,
+  };
+}
+
 export function makeStarBackground(store: Store) {
   // Make a sphere of points for the stars.
 
@@ -57,8 +106,11 @@ export function makeStarBackground(store: Store) {
       { azimuth: raToRadians(star), elevation: decToRadians(star) },
       radii.star,
     );
+    const temperatureKelvin = bMinusVToTemperatureKelvin(star.bMinusV);
+    const color = blackBodyTemperatureToRgb(temperatureKelvin);
+
     positions.push(position.x, position.y, position.z);
-    colors.push(1, 1, 1);
+    colors.push(color.r, color.g, color.b);
     sizes.push(magnitudeToRadius(star.visualMagnitude));
   }
 
