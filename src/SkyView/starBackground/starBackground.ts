@@ -1,8 +1,10 @@
 import {
   BufferGeometry,
+  Color,
   Float32BufferAttribute,
   Points,
-  PointsMaterial,
+  ShaderMaterial,
+  TextureLoader,
 } from "three";
 import { Store } from "../jotai-types";
 import { lookAnglesToPosition } from "../lookAnglesToPosition";
@@ -10,6 +12,7 @@ import { radii } from "../scenePositions";
 import { observerGdAtom } from "../settings";
 import { timeAtom } from "../Time";
 import { Star, stars } from "./convertCatalogToJson";
+import diskUrl from "./disc.png";
 
 /** Converts a star's right ascension (J2000) to radians. */
 function raToRadians(star: Star) {
@@ -64,16 +67,55 @@ export function makeStarBackground(store: Store) {
 
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
+  geometry.setAttribute("customColor", new Float32BufferAttribute(colors, 3));
   geometry.setAttribute("size", new Float32BufferAttribute(sizes, 1));
 
-  const points = new Points(
-    geometry,
-    new PointsMaterial({
-      sizeAttenuation: false,
-      vertexColors: true,
-    }),
-  );
+  const material = new ShaderMaterial({
+    uniforms: {
+      color: { value: new Color(0xffffff) },
+      pointTexture: {
+        value: new TextureLoader().load(diskUrl),
+      },
+      alphaTest: { value: 0.9 },
+    },
+    vertexShader: `
+      attribute float size;
+      attribute vec3 customColor;
+
+      varying vec3 vColor;
+
+      void main() {
+
+        vColor = customColor;
+
+        vec4 mvPosition = modelViewMatrix * vec4( position, 1.0 );
+
+        gl_PointSize = size * ( 300.0 / -mvPosition.z );
+
+        gl_Position = projectionMatrix * mvPosition;
+
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 color;
+      uniform sampler2D pointTexture;
+      uniform float alphaTest;
+
+      varying vec3 vColor;
+
+      void main() {
+
+        gl_FragColor = vec4( color * vColor, 1.0 );
+
+        gl_FragColor = gl_FragColor * texture2D( pointTexture, gl_PointCoord );
+
+        if ( gl_FragColor.a < alphaTest ) discard;
+
+      }
+    `,
+  });
+
+  const points = new Points(geometry, material);
 
   return {
     root: points,
