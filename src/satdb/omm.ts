@@ -93,7 +93,7 @@ ommsAtom.onMount = (setAtom) => {
 
     // TODO: There are bugs that sometimes caused this to loop. Using 1 second
     //       minimum to prevent said infinite loop from using up CPU.
-    setTimeout(sync, Math.max(1000, timeUntilNextSync));
+    nextSyncTimeout = setTimeout(sync, Math.max(1000, timeUntilNextSync));
   };
 
   (async () => {

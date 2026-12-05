@@ -8,7 +8,8 @@
     "test": "vitest",
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "knip": "knip",
     "update-omm": "mkdir -p ./src/generated && wget 'https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=json' -O ./src/generated/omm.json",
     "preview": "vite preview"
@@ -30,17 +31,13 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/three": "0.185.4",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.74.0",
     "@vitejs/plugin-basic-ssl": "2.3.0",
     "@vitejs/plugin-react": "6.3.1",
-    "eslint": "10.16.0",
-    "eslint-plugin-react-hooks": "7.1.1",
-    "eslint-plugin-react-refresh": "0.5.8",
     "husky": "^9.1.7",
     "knip": "6.51.1",
     "lint-staged": "^17.6.3",
     "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "sass-embedded": "1.108.2",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
@@ -49,7 +46,10 @@
     "vitest": "5.1.2"
   },
   "lint-staged": {
-    "*": "oxfmt --no-error-on-unmatched-pattern"
+    "*": [
+      "pnpm run lint",
+      "oxfmt --no-error-on-unmatched-pattern"
+    ]
   },
   "packageManager": "pnpm@12.3.4+sha512.961aa41fb077da3a04a441d9f8e15ebc0c96da8ef710b2eb67bf9ee7cb0610eabd48f1fd85f51cffe73846785fa0f87c56a3a872a1d893f8446741b5cce45457"
 }
