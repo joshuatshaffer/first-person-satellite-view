@@ -1,4 +1,5 @@
-import fs from "node:fs/promises";
+import brightStarCatalogText from "./yale-bright-star-catalog/catalog.txt?raw";
+import brightStarNotesText from "./yale-bright-star-catalog/notes.txt?raw";
 
 export interface StarNote {
   count: number | undefined;
@@ -8,19 +9,19 @@ export interface StarNote {
 
 export type Star = (typeof stars)[number];
 
-const brightStarCatalogText = await fs.readFile("yale-bright-star-catalog/catalog.txt", {
-  encoding: "utf8",
-});
-
-const stars = brightStarCatalogText.split("\n").map((line) => {
+export const stars = brightStarCatalogText.split("\n").map((line) => {
   const parseField =
     <T>(parse: (value: string) => T) =>
     (firstByte: number, lastByte = firstByte) =>
       parse(line.slice(firstByte - 1, lastByte).trim());
 
   const bytes = parseField((x) => x || undefined);
-  const int = parseField((value) => (value === "" ? undefined : parseInt(value, 10)));
-  const float = parseField((value) => (value === "" ? undefined : parseFloat(value)));
+  const int = parseField((value) =>
+    value === "" ? undefined : parseInt(value, 10),
+  );
+  const float = parseField((value) =>
+    value === "" ? undefined : parseFloat(value),
+  );
   const sign = parseField((value) => (value === "-" ? -1 : +1));
 
   return {
@@ -94,11 +95,9 @@ const stars = brightStarCatalogText.split("\n").map((line) => {
   };
 });
 
-const starsByHarvardRevisedNumber = new Map(stars.map((star) => [star.harvardRevisedNumber, star]));
-
-const brightStarNotesText = await fs.readFile("yale-bright-star-catalog/notes.txt", {
-  encoding: "utf8",
-});
+const starsByHarvardRevisedNumber = new Map(
+  stars.map((star) => [star.harvardRevisedNumber, star]),
+);
 
 for (const line of brightStarNotesText.split("\n")) {
   const parseField =
@@ -107,7 +106,9 @@ for (const line of brightStarNotesText.split("\n")) {
       parse(line.slice(firstByte - 1, lastByte).trim());
 
   const bytes = parseField((x) => x || undefined);
-  const int = parseField((value) => (value === "" ? undefined : parseInt(value, 10)));
+  const int = parseField((value) =>
+    value === "" ? undefined : parseInt(value, 10),
+  );
 
   const harvardRevisedNumber = int(2, 5);
 
@@ -117,6 +118,3 @@ for (const line of brightStarNotesText.split("\n")) {
     remark: bytes(13, 132),
   });
 }
-
-await fs.mkdir("gen", { recursive: true });
-await fs.writeFile("gen/catalog.json", JSON.stringify(stars, null, 2));

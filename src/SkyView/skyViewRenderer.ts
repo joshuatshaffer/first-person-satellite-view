@@ -14,6 +14,7 @@ import { makeSatelliteOffscreenPointer } from "./SatelliteLabel/makeSatelliteOff
 import { makeSatellitePoints } from "./SatellitePoints";
 import { makeSatellitePositions } from "./SatellitePositions/SatellitePositions";
 import { viewControlModeAtom } from "./settings";
+import { makeStarBackground } from "./starBackground/starBackground";
 import { timeAtom } from "./Time";
 import { selectedSatelliteIdAtom } from "./urlAtom";
 
@@ -173,6 +174,12 @@ export function startSkyViewRenderer({
     const grid = makeGrid(camera);
     scene.add(grid.gridRoot);
     lifeCycleCallbacks.push(grid);
+  }
+
+  {
+    const starBackground = makeStarBackground(store);
+    scene.add(starBackground.root);
+    lifeCycleCallbacks.push(starBackground);
   }
 
   const satellitePositions = makeSatellitePositions(store);
