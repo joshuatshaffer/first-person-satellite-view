@@ -47,7 +47,7 @@
   },
   "lint-staged": {
     "*": [
-      "pnpm run lint",
+      "oxlint --no-error-on-unmatched-pattern",
       "oxfmt --no-error-on-unmatched-pattern"
     ]
   },
