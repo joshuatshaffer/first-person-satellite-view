@@ -4,9 +4,14 @@
   "ignorePatterns": ["dist", "*.generated.*"],
   "options": { "typeAware": true },
   "categories": {
-    "correctness": "error"
+    "correctness": "error",
+    "suspicious": "error"
   },
-  "rules": {},
+  "rules": {
+    "no-shadow": "off",
+    "typescript/no-unsafe-type-assertion": "off",
+    "unicorn/require-post-message-target-origin": "off"
+  },
   "env": {
     "builtin": true
   }

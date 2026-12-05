@@ -188,9 +188,9 @@ export function startSkyViewRenderer({
       | { root: Object3D; update?: () => void; dispose?: () => void }
       | undefined;
 
-    const updateStarBackgroundVisibility = () => {
-      const isEnabled = () => store.get(backgroundSettingAtom) === "stars";
+    const isEnabled = () => store.get(backgroundSettingAtom) === "stars";
 
+    const updateStarBackgroundVisibility = () => {
       if (isEnabled()) {
         // Lazy load the star background because the star catalog has a lot of
         // data.
@@ -387,7 +387,7 @@ export function startSkyViewRenderer({
 
     // Dispose in reverse order so that items are disposed before their
     // dependencies.
-    for (const x of [...lifeCycleCallbacks].reverse()) {
+    for (const x of [...lifeCycleCallbacks].toReversed()) {
       x.dispose?.();
     }
   };

@@ -22,7 +22,7 @@ export const stars = brightStarCatalogText.split("\n").map((line) => {
   const float = parseField((value) =>
     value === "" ? undefined : parseFloat(value),
   );
-  const sign = parseField((value) => (value === "-" ? -1 : +1));
+  const sign = parseField((value) => (value === "-" ? -1 : 1));
 
   return {
     harvardRevisedNumber: int(1, 4),

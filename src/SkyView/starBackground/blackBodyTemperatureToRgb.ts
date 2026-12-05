@@ -23,11 +23,13 @@ export function blackBodyTemperatureToRgb(temperatureKelvin: number): RGB {
         ? 0
         : 138.5177312231 * Math.log(temp - 10) - 305.0447927307;
 
-  const clampByte = (x: number) => Math.max(0, Math.min(255, x));
-
   return {
     r: clampByte(red) / 255,
     g: clampByte(green) / 255,
     b: clampByte(blue) / 255,
   };
+}
+
+function clampByte(x: number) {
+  return Math.max(0, Math.min(255, x));
 }

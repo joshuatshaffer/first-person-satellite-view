@@ -14,7 +14,7 @@ export function SkyViewRenderer() {
 
   useEffect(() => {
     if (!canvas || !labelRoot || !hudRoot) {
-      return;
+      return undefined;
     }
 
     return startSkyViewRenderer({ canvas, labelRoot, hudRoot, store });
