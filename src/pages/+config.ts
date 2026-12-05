@@ -6,5 +6,5 @@ export default {
   extends: [vikeReact],
   // Reference the favicon of the host site to prevent requests to
   // `/favicon.ico`.
-  favicon: "/images/favicon.png",
+  favicon: "./favicon.svg",
 } satisfies Config;
