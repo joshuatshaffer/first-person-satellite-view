@@ -6,13 +6,13 @@
   "scripts": {
     "prepare": "husky",
     "test": "vitest",
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "vike dev",
+    "build": "vike build",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "knip": "knip",
     "update-omm": "mkdir -p ./src/generated && wget 'https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=json' -O ./src/generated/omm.json",
-    "preview": "vite preview"
+    "preview": "vike build && vike preview"
   },
   "dependencies": {
     "idb": "8.0.4",
