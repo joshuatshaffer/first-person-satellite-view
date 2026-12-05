@@ -1,5 +1,6 @@
 import { atom } from "jotai";
 import * as satellite from "satellite.js";
+
 import { NoradId, Omm } from "../satdb/db";
 import { ommsAtom } from "../satdb/omm";
 

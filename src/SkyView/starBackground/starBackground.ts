@@ -5,6 +5,7 @@ import {
   Points,
   ShaderMaterial,
 } from "three";
+
 import { Store } from "../jotai-types";
 import { lookAnglesToPosition } from "../lookAnglesToPosition";
 import { degToRad } from "../rotations";

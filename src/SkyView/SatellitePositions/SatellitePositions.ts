@@ -1,4 +1,5 @@
 import { Atom } from "jotai";
+
 import { Store } from "../jotai-types";
 import { satelliteDefinitionsAtom } from "../SatelliteDefinitions";
 import { observerGdAtom } from "../settings";

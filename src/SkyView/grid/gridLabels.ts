@@ -1,10 +1,12 @@
 import { Object3D, PerspectiveCamera, Vector2, Vector3 } from "three";
 import { CSS2DObject } from "three/examples/jsm/renderers/CSS2DRenderer.js";
+
 import { lookAnglesToPosition } from "../lookAnglesToPosition";
 import { degToRad, radToDeg } from "../rotations";
 import { radii } from "../scenePositions";
-import styles from "../SkyViewRenderer.module.css";
 import { wrap } from "../wrap";
+
+import styles from "../SkyViewRenderer.module.css";
 
 function deviceCoordinatesToLookAngles(
   camera: PerspectiveCamera,

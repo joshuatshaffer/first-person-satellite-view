@@ -1,4 +1,5 @@
 import { atom } from "jotai";
+
 import { getDb, Omm, withDb } from "./db";
 import { daysToMs } from "./ms";
 

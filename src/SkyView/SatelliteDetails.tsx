@@ -1,10 +1,12 @@
 import { atom, useAtom, useAtomValue } from "jotai";
+
 import { satelliteDefinitionsAtom } from "./SatelliteDefinitions";
-import styles from "./SatelliteDetails.module.css";
 import {
   highlightedSatelliteIdsAtom,
   selectedSatelliteIdAtom,
 } from "./urlAtom";
+
+import styles from "./SatelliteDetails.module.css";
 
 const selectedSatelliteDefinitionAtom = atom((get) => {
   const selectedSatelliteId = get(selectedSatelliteIdAtom);

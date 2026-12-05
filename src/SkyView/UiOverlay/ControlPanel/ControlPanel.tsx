@@ -1,7 +1,8 @@
 import { BackgroundSettings } from "./BackgroundSettings";
-import styles from "./ControlPanel.module.css";
 import { ObserverPositionSettings } from "./ObserverPositionSettings";
 import { ViewControlSettings } from "./ViewControlSettings";
+
+import styles from "./ControlPanel.module.css";
 
 export function ControlPanel() {
   return (

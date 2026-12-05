@@ -1,4 +1,5 @@
 import { Camera } from "three";
+
 import { deviceOrientationToCameraQuaternion } from "./rotations";
 
 // TODO: Support Safari and iOS with `webkitCompassHeading`.

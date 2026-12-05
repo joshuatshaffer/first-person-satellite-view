@@ -3,10 +3,12 @@ import { useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import { FaGear } from "react-icons/fa6";
 import { MdFullscreen, MdFullscreenExit } from "react-icons/md";
+
 import { ControlPanel } from "./ControlPanel/ControlPanel";
-import { Search } from "./Search/Search";
-import styles from "./UiOverlay.module.css";
 import { fullscreenBodyAtom } from "./fullscreenElementAtom";
+import { Search } from "./Search/Search";
+
+import styles from "./UiOverlay.module.css";
 
 type ObjectEntries<T> = { [P in keyof T]: [P, T[P]] }[keyof T][];
 

@@ -1,7 +1,9 @@
 import { useStore } from "jotai";
 import { useEffect, useState } from "react";
-import styles from "./SkyViewRenderer.module.css";
+
 import { startSkyViewRenderer } from "./skyViewRenderer";
+
+import styles from "./SkyViewRenderer.module.css";
 
 export function SkyViewRenderer() {
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);

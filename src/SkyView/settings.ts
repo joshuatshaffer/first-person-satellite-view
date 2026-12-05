@@ -1,6 +1,7 @@
 import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 import * as satellite from "satellite.js";
+
 import { degToRad } from "./rotations";
 
 const localStoragePrefix = "satellite-view-3d/";

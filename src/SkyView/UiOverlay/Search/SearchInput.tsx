@@ -1,5 +1,6 @@
 import { useAtom } from "jotai";
 import { useRef } from "react";
+
 import { searchTextAtom } from "../../urlAtom";
 
 export function SearchInput() {

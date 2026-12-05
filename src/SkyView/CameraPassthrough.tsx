@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import styles from "./SkyViewRenderer.module.css";
+
 import { useAsync } from "./useAsync";
 import { useVisibilityState } from "./useVisibilityState";
+
+import styles from "./SkyViewRenderer.module.css";
 
 function getStream() {
   return navigator.mediaDevices.getUserMedia({

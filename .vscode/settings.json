@@ -3,8 +3,7 @@
   "typescript.enablePromptUseWorkspaceTsdk": true,
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit",
-    "source.organizeImports": "explicit"
+    "source.fixAll": "explicit"
   },
   "cSpell.words": ["CelesTrak", "COSPAR", "geolocation", "tles", "vike"]
 }

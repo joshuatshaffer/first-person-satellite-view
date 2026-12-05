@@ -1,4 +1,5 @@
 import * as satellite from "satellite.js";
+
 import type { NoradId } from "../../satdb/db";
 import { lookAnglesToPosition } from "../lookAnglesToPosition";
 import { radii } from "../scenePositions";

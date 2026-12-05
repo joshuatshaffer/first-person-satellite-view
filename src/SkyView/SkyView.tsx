@@ -1,4 +1,5 @@
 import { useAtomValue } from "jotai";
+
 import { CameraPassthrough } from "./CameraPassthrough";
 import { SatelliteDetails } from "./SatelliteDetails";
 import { backgroundSettingAtom } from "./settings";

@@ -5,6 +5,7 @@ import {
   Points,
   PointsMaterial,
 } from "three";
+
 import { Store } from "./jotai-types";
 import { SatellitePositions } from "./SatellitePositions/SatellitePositions";
 import { searchResultsAtom } from "./UiOverlay/Search/Search";

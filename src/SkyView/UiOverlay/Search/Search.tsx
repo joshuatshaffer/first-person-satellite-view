@@ -1,9 +1,11 @@
 import { atom, useAtom, useAtomValue } from "jotai";
 import { matchSorter } from "match-sorter";
+
 import { ommsAtom } from "../../../satdb/omm";
 import { searchTextAtom, selectedSatelliteIdAtom } from "../../urlAtom";
-import styles from "./Search.module.css";
 import { SearchInput } from "./SearchInput";
+
+import styles from "./Search.module.css";
 
 export const searchResultsAtom = atom((get) =>
   matchSorter(get(ommsAtom), get(searchTextAtom), {
