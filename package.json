@@ -8,10 +8,6 @@
     "test": "vitest",
     "dev": "vike dev",
     "build": "vike build",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "knip": "knip",
-    "update-omm": "mkdir -p ./src/generated && wget 'https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=json' -O ./src/generated/omm.json",
     "preview": "vike build && vike preview"
   },
   "dependencies": {
