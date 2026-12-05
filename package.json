@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "husky",
     "test": "vitest",
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -36,7 +37,9 @@
     "eslint": "10.16.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.8",
+    "husky": "^9.1.7",
     "knip": "6.51.1",
+    "lint-staged": "^17.6.3",
     "oxfmt": "0.81.0",
     "sass-embedded": "1.108.2",
     "tsx": "4.23.15",
@@ -44,6 +47,9 @@
     "typescript-plugin-css-modules": "5.3.1",
     "vite": "8.4.1",
     "vitest": "5.1.2"
+  },
+  "lint-staged": {
+    "*": "oxfmt --no-error-on-unmatched-pattern"
   },
   "packageManager": "pnpm@12.3.4+sha512.961aa41fb077da3a04a441d9f8e15ebc0c96da8ef710b2eb67bf9ee7cb0610eabd48f1fd85f51cffe73846785fa0f87c56a3a872a1d893f8446741b5cce45457"
 }
