@@ -96,5 +96,9 @@ export function makeStarBackground(store: Store) {
         "XYZ",
       );
     },
+    dispose: () => {
+      root.geometry.dispose();
+      root.material.dispose();
+    },
   };
 }

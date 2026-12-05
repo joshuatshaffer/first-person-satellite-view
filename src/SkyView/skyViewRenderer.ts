@@ -1,4 +1,4 @@
-import { PerspectiveCamera, Scene, WebGLRenderer } from "three";
+import { Object3D, PerspectiveCamera, Scene, WebGLRenderer } from "three";
 import Stats from "three/addons/libs/stats.module.js";
 import { CSS2DRenderer } from "three/addons/renderers/CSS2DRenderer.js";
 import { clamp } from "./clamp";
@@ -14,7 +14,6 @@ import { makeSatelliteOffscreenPointer } from "./SatelliteLabel/makeSatelliteOff
 import { makeSatellitePoints } from "./SatellitePoints";
 import { makeSatellitePositions } from "./SatellitePositions/SatellitePositions";
 import { backgroundSettingAtom, viewControlModeAtom } from "./settings";
-import { makeStarBackground } from "./starBackground/starBackground";
 import { timeAtom } from "./Time";
 import { selectedSatelliteIdAtom } from "./urlAtom";
 
@@ -183,12 +182,33 @@ export function startSkyViewRenderer({
   }
 
   {
-    const starBackground = makeStarBackground(store);
-    scene.add(starBackground.root);
+    let starBackground:
+      { root: Object3D; update?: () => void; dispose?: () => void } | undefined;
 
     const updateStarBackgroundVisibility = () => {
-      starBackground.root.visible =
-        store.get(backgroundSettingAtom) === "stars";
+      const isEnabled = () => store.get(backgroundSettingAtom) === "stars";
+
+      if (isEnabled()) {
+        // Lazy load the star background because the star catalog has a lot of
+        // data.
+        import("./starBackground/starBackground").then(
+          ({ makeStarBackground }) => {
+            // Recheck enabled in case it changed while loading the module.
+            if (isEnabled()) {
+              starBackground = makeStarBackground(store);
+              scene.add(starBackground.root);
+              lifeCycleCallbacks.add(starBackground);
+            }
+          },
+        );
+      } else {
+        if (starBackground) {
+          scene.remove(starBackground.root);
+          lifeCycleCallbacks.delete(starBackground);
+          starBackground.dispose?.();
+          starBackground = undefined;
+        }
+      }
     };
 
     updateStarBackgroundVisibility();
@@ -197,7 +217,6 @@ export function startSkyViewRenderer({
       updateStarBackgroundVisibility,
     );
 
-    lifeCycleCallbacks.add(starBackground);
     lifeCycleCallbacks.add({
       dispose: () => {
         unsubscribeBackgroundSettingAtom();
