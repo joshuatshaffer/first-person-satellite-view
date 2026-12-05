@@ -1,10 +1,8 @@
 import {
   BufferGeometry,
-  Color,
   Float32BufferAttribute,
   Points,
   ShaderMaterial,
-  TextureLoader,
 } from "three";
 import { Store } from "../jotai-types";
 import { lookAnglesToPosition } from "../lookAnglesToPosition";
@@ -12,7 +10,6 @@ import { radii } from "../scenePositions";
 import { observerGdAtom } from "../settings";
 import { timeAtom } from "../Time";
 import { Star, stars } from "./convertCatalogToJson";
-import diskUrl from "./disc.png";
 
 /** Converts a star's right ascension (J2000) to radians. */
 function raToRadians(star: Star) {
@@ -71,13 +68,8 @@ export function makeStarBackground(store: Store) {
   geometry.setAttribute("size", new Float32BufferAttribute(sizes, 1));
 
   const material = new ShaderMaterial({
-    uniforms: {
-      color: { value: new Color(0xffffff) },
-      pointTexture: {
-        value: new TextureLoader().load(diskUrl),
-      },
-      alphaTest: { value: 0.9 },
-    },
+    transparent: true,
+    depthWrite: false,
     vertexShader: `
       attribute float size;
       attribute vec3 customColor;
@@ -90,26 +82,23 @@ export function makeStarBackground(store: Store) {
 
         vec4 mvPosition = modelViewMatrix * vec4( position, 1.0 );
 
-        gl_PointSize = size * ( 300.0 / -mvPosition.z );
+        gl_PointSize = size * 4.0;
 
         gl_Position = projectionMatrix * mvPosition;
 
       }
     `,
     fragmentShader: `
-      uniform vec3 color;
-      uniform sampler2D pointTexture;
-      uniform float alphaTest;
-
       varying vec3 vColor;
 
       void main() {
 
-        gl_FragColor = vec4( color * vColor, 1.0 );
+        vec2 centeredCoord = gl_PointCoord * 2.0 - 1.0;
+        float distSquared = dot(centeredCoord, centeredCoord);
+     
+        float alpha = 1.0 - smoothstep(0.3, 0.45, distSquared);
 
-        gl_FragColor = gl_FragColor * texture2D( pointTexture, gl_PointCoord );
-
-        if ( gl_FragColor.a < alphaTest ) discard;
+        gl_FragColor = vec4(vColor, alpha);
 
       }
     `,
