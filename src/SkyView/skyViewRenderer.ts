@@ -183,7 +183,8 @@ export function startSkyViewRenderer({
 
   {
     let starBackground:
-      { root: Object3D; update?: () => void; dispose?: () => void } | undefined;
+      | { root: Object3D; update?: () => void; dispose?: () => void }
+      | undefined;
 
     const updateStarBackgroundVisibility = () => {
       const isEnabled = () => store.get(backgroundSettingAtom) === "stars";
