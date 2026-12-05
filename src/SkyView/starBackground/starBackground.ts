@@ -1,3 +1,4 @@
+import * as satellite from "satellite.js";
 import {
   BufferGeometry,
   Float32BufferAttribute,
@@ -86,14 +87,26 @@ export function makeStarBackground(store: Store) {
     fragmentShader,
   });
 
-  const points = new Points(geometry, material);
+  /** The root Object3D of the celestial sphere. */
+  const root = new Points(geometry, material);
 
   return {
-    root: points,
+    root,
     update: () => {
       const observerGd = store.get(observerGdAtom);
       const nowDate = store.get(timeAtom);
-      // TODO: Apply and update a rotation to the celestial sphere for the observer's position and time.
+
+      // Rotate from equatorial coordinates (RA/Dec) into local horizon
+      // coordinates for this observer and time.
+      const localSiderealTime =
+        satellite.gstime(nowDate) + observerGd.longitude;
+
+      root.rotation.set(
+        observerGd.latitude - Math.PI / 2,
+        localSiderealTime + Math.PI,
+        0,
+        "XYZ",
+      );
     },
   };
 }
