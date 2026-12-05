@@ -23,6 +23,11 @@ export default defineConfig({
     sourcemap: true,
   },
 
+  worker: {
+    // satellite.js v7 is not compatible with iife workers.
+    format: "es",
+  },
+
   server: {
     host: "0.0.0.0",
   },

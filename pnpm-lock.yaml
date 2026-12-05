@@ -128,8 +128,8 @@ importers:
         specifier: 5.7.0
         version: 5.7.0(react@19.3.1)
       satellite.js:
-        specifier: 6.0.1
-        version: 6.0.1
+        specifier: 7.2.0
+        version: 7.2.0
       three:
         specifier: 0.187.0
         version: 0.187.0
@@ -2115,8 +2115,8 @@ packages:
     engines: {node: '>=20.19.0'}
     hasBin: true
 
-  satellite.js@6.0.1:
-    resolution: {integrity: sha512-T0qpKYSlNIH9L0yY1SRF2J6XfV9TToZuDNBXSeTW9K6fN5kwf4uidzk3+q6Rg4KVHibcLaire910C47yai0W9A==}
+  satellite.js@7.2.0:
+    resolution: {integrity: sha512-O0GqxEU3SZ6ez1JPYyptPboZMZ6xK1xGEOm+OjUHgi1CuqDEVr+SRQXlbT2eApeoQ7HLh7yFiXR4S8M/+tpVaQ==}
 
   sax@1.3.0:
     resolution: {integrity: sha512-0s+oAmw9zLl1V1cS9BtZN7JAd0cW5e0QH4W3LWEK6a4LaLEA2OTpGYWDY+6XasBLtz6wkm3u1xRw95mRuJ59WA==}
@@ -3948,7 +3948,7 @@ snapshots:
     optionalDependencies:
       '@parcel/watcher': 2.6.0
 
-  satellite.js@6.0.1: {}
+  satellite.js@7.2.0: {}
 
   sax@1.3.0:
     optional: true
