@@ -12,6 +12,7 @@ export function BackgroundSettings() {
       getOptionLabel={(option) =>
         ({
           none: "None",
+          stars: "Stars",
           cameraPassthrough: "Camera Passthrough",
         })[option]
       }

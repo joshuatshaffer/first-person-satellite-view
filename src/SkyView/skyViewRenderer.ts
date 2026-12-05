@@ -13,7 +13,7 @@ import { makeSatelliteLabel } from "./SatelliteLabel/makeSatelliteLabel";
 import { makeSatelliteOffscreenPointer } from "./SatelliteLabel/makeSatelliteOffscreenPointer";
 import { makeSatellitePoints } from "./SatellitePoints";
 import { makeSatellitePositions } from "./SatellitePositions/SatellitePositions";
-import { viewControlModeAtom } from "./settings";
+import { backgroundSettingAtom, viewControlModeAtom } from "./settings";
 import { makeStarBackground } from "./starBackground/starBackground";
 import { timeAtom } from "./Time";
 import { selectedSatelliteIdAtom } from "./urlAtom";
@@ -179,7 +179,23 @@ export function startSkyViewRenderer({
   {
     const starBackground = makeStarBackground(store);
     scene.add(starBackground.root);
-    lifeCycleCallbacks.push(starBackground);
+
+    const updateStarBackgroundVisibility = () => {
+      starBackground.root.visible =
+        store.get(backgroundSettingAtom) === "stars";
+    };
+
+    updateStarBackgroundVisibility();
+    const unsubscribeBackgroundSettingAtom = store.sub(
+      backgroundSettingAtom,
+      updateStarBackgroundVisibility,
+    );
+
+    lifeCycleCallbacks.push(starBackground, {
+      dispose: () => {
+        unsubscribeBackgroundSettingAtom();
+      },
+    });
   }
 
   const satellitePositions = makeSatellitePositions(store);

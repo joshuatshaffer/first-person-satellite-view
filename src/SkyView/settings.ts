@@ -5,7 +5,11 @@ import { degToRad } from "./rotations";
 
 const localStoragePrefix = "satellite-view-3d/";
 
-export const backgroundSettingValues = ["cameraPassthrough", "none"] as const;
+export const backgroundSettingValues = [
+  "cameraPassthrough",
+  "stars",
+  "none",
+] as const;
 export type BackgroundSetting = (typeof backgroundSettingValues)[number];
 
 export const backgroundSettingAtom = atomWithStorage<BackgroundSetting>(
