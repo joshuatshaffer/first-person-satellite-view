@@ -33,6 +33,7 @@ export function UiOverlay() {
         {(Object.entries(tabs) as ObjectEntries<typeof tabs>).map(
           ([id, { icon }]) => (
             <button
+              key={id}
               type="button"
               className={styles.tabButton}
               aria-selected={activeTab === id}
