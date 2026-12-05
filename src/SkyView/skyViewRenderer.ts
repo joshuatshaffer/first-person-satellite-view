@@ -43,10 +43,16 @@ export function startSkyViewRenderer({
 }) {
   console.log("Initializing AR overlay");
 
-  const lifeCycleCallbacks: { update?: () => void; dispose?: () => void }[] =
-    [];
+  /**
+   * We rely on the insertion order to update and dispose of dependencies in
+   * order.
+   */
+  const lifeCycleCallbacks = new Set<{
+    update?: () => void;
+    dispose?: () => void;
+  }>();
 
-  lifeCycleCallbacks.push({
+  lifeCycleCallbacks.add({
     update: () => {
       store.set(timeAtom, new Date());
     },
@@ -56,7 +62,7 @@ export function startSkyViewRenderer({
     const stats = new Stats();
     document.body.appendChild(stats.dom);
 
-    lifeCycleCallbacks.push({
+    lifeCycleCallbacks.add({
       update: () => {
         stats.update();
       },
@@ -91,7 +97,7 @@ export function startSkyViewRenderer({
   {
     const deviceOrientationControls = makeDeviceOrientationControls(camera);
 
-    lifeCycleCallbacks.push({
+    lifeCycleCallbacks.add({
       update: () => {
         deviceOrientationControls.update();
       },
@@ -116,7 +122,7 @@ export function startSkyViewRenderer({
       updateActiveControls,
     );
 
-    lifeCycleCallbacks.push({
+    lifeCycleCallbacks.add({
       dispose: () => {
         unsubscribeViewControlModeAtom();
       },
@@ -167,13 +173,13 @@ export function startSkyViewRenderer({
     onClick,
     onZoom,
   });
-  lifeCycleCallbacks.push(inputs);
+  lifeCycleCallbacks.add(inputs);
 
   {
     // Update grid after everything that could move the camera.
     const grid = makeGrid(camera);
     scene.add(grid.gridRoot);
-    lifeCycleCallbacks.push(grid);
+    lifeCycleCallbacks.add(grid);
   }
 
   {
@@ -191,7 +197,8 @@ export function startSkyViewRenderer({
       updateStarBackgroundVisibility,
     );
 
-    lifeCycleCallbacks.push(starBackground, {
+    lifeCycleCallbacks.add(starBackground);
+    lifeCycleCallbacks.add({
       dispose: () => {
         unsubscribeBackgroundSettingAtom();
       },
@@ -199,11 +206,11 @@ export function startSkyViewRenderer({
   }
 
   const satellitePositions = makeSatellitePositions(store);
-  lifeCycleCallbacks.push(satellitePositions);
+  lifeCycleCallbacks.add(satellitePositions);
 
   const satellitePoints = makeSatellitePoints(store, satellitePositions);
   scene.add(satellitePoints.points);
-  lifeCycleCallbacks.push({
+  lifeCycleCallbacks.add({
     update: () => {
       satellitePoints.update();
     },
@@ -216,7 +223,7 @@ export function startSkyViewRenderer({
   {
     const hoverLabel = makeSatelliteLabel(scene, satellitePositions, store);
 
-    lifeCycleCallbacks.push({
+    lifeCycleCallbacks.add({
       update: () => {
         const inputState = inputs.getInputState();
         const pointerPosition =
@@ -262,7 +269,7 @@ export function startSkyViewRenderer({
       satellitePositions,
       store,
     );
-    lifeCycleCallbacks.push({
+    lifeCycleCallbacks.add({
       update: () => {
         selectedSatelliteLabel.update(store.get(selectedSatelliteIdAtom));
       },
@@ -276,7 +283,7 @@ export function startSkyViewRenderer({
       store,
       camera,
     });
-    lifeCycleCallbacks.push({
+    lifeCycleCallbacks.add({
       update: () => {
         selectedSatelliteOffscreenPointer.update(
           store.get(selectedSatelliteIdAtom),
@@ -296,7 +303,7 @@ export function startSkyViewRenderer({
       store,
       camera,
     });
-    lifeCycleCallbacks.push(highlightedSatelliteLabels);
+    lifeCycleCallbacks.add(highlightedSatelliteLabels);
   }
 
   {
@@ -305,7 +312,7 @@ export function startSkyViewRenderer({
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setAnimationLoop(animate);
 
-    lifeCycleCallbacks.push({
+    lifeCycleCallbacks.add({
       update: () => {
         renderer.render(scene, camera);
       },
@@ -318,7 +325,7 @@ export function startSkyViewRenderer({
     const labelRenderer = new CSS2DRenderer({ element: labelRoot });
     labelRenderer.setSize(window.innerWidth, window.innerHeight);
 
-    lifeCycleCallbacks.push({
+    lifeCycleCallbacks.add({
       update: () => {
         labelRenderer.render(scene, camera);
       },
@@ -339,7 +346,7 @@ export function startSkyViewRenderer({
 
       window.addEventListener("resize", onWindowResize);
 
-      lifeCycleCallbacks.push({
+      lifeCycleCallbacks.add({
         dispose: () => {
           window.removeEventListener("resize", onWindowResize);
         },
@@ -358,7 +365,7 @@ export function startSkyViewRenderer({
 
     // Dispose in reverse order so that items are disposed before their
     // dependencies.
-    for (const x of lifeCycleCallbacks.reverse()) {
+    for (const x of [...lifeCycleCallbacks].reverse()) {
       x.dispose?.();
     }
   };
