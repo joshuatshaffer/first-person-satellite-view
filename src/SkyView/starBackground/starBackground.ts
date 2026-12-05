@@ -33,32 +33,18 @@ function decToRadians(star: Star) {
   return degToRad(totalDegrees);
 }
 
-const smallestVisualMagnitudeRadius = 0.5;
-const largestVisualMagnitudeRadius = 4;
-
-/** Maps visual magnitude to a circle radius, brighter stars being larger. */
-function magnitudeToRadius(visualMagnitude: number | undefined) {
-  if (visualMagnitude === undefined) {
-    return smallestVisualMagnitudeRadius;
-  }
-
-  // Each step of 5 magnitudes corresponds to a factor of 100 in brightness;
-  // approximate the perceived size falloff with an exponential curve.
-  const radius = largestVisualMagnitudeRadius * 2.512 ** (-visualMagnitude / 2);
-  return Math.max(
-    smallestVisualMagnitudeRadius,
-    Math.min(largestVisualMagnitudeRadius, radius),
-  );
-}
-
 export function makeStarBackground(store: Store) {
   // Make a sphere of points for the stars.
 
   const positions: number[] = [];
   const colors: number[] = [];
-  const sizes: number[] = [];
+  const visualMagnitudes: number[] = [];
 
   for (const star of stars) {
+    if (star.visualMagnitude === undefined) {
+      continue;
+    }
+
     const position = lookAnglesToPosition(
       { azimuth: raToRadians(star), elevation: decToRadians(star) },
       radii.star,
@@ -71,13 +57,16 @@ export function makeStarBackground(store: Store) {
 
     positions.push(position.x, position.y, position.z);
     colors.push(color.r, color.g, color.b);
-    sizes.push(magnitudeToRadius(star.visualMagnitude));
+    visualMagnitudes.push(star.visualMagnitude);
   }
 
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
   geometry.setAttribute("customColor", new Float32BufferAttribute(colors, 3));
-  geometry.setAttribute("size", new Float32BufferAttribute(sizes, 1));
+  geometry.setAttribute(
+    "visualMagnitude",
+    new Float32BufferAttribute(visualMagnitudes, 1),
+  );
 
   const material = new ShaderMaterial({
     transparent: true,
