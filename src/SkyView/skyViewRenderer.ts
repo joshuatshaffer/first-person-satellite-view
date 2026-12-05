@@ -2,6 +2,7 @@ import { Object3D, PerspectiveCamera, Scene, WebGLRenderer } from "three";
 import Stats from "three/addons/libs/stats.module.js";
 import { CSS2DRenderer } from "three/addons/renderers/CSS2DRenderer.js";
 
+import { logError } from "../logError";
 import { clamp } from "./clamp";
 import { makeDeviceOrientationControls } from "./DeviceOrientationControls";
 import { makeGrid } from "./grid/grid";
@@ -193,16 +194,16 @@ export function startSkyViewRenderer({
       if (isEnabled()) {
         // Lazy load the star background because the star catalog has a lot of
         // data.
-        import("./starBackground/starBackground").then(
-          ({ makeStarBackground }) => {
+        import("./starBackground/starBackground")
+          .then(({ makeStarBackground }) => {
             // Recheck enabled in case it changed while loading the module.
             if (isEnabled()) {
               starBackground = makeStarBackground(store);
               scene.add(starBackground.root);
               lifeCycleCallbacks.add(starBackground);
             }
-          },
-        );
+          })
+          .catch(logError);
       } else {
         if (starBackground) {
           scene.remove(starBackground.root);

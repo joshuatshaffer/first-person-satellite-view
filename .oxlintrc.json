@@ -2,6 +2,7 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc"],
   "ignorePatterns": ["dist", "*.generated.*"],
+  "options": { "typeAware": true },
   "categories": {
     "correctness": "error"
   },

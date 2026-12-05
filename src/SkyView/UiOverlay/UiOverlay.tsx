@@ -4,6 +4,7 @@ import { FaSearch } from "react-icons/fa";
 import { FaGear } from "react-icons/fa6";
 import { MdFullscreen, MdFullscreenExit } from "react-icons/md";
 
+import { logError } from "../../logError";
 import { ControlPanel } from "./ControlPanel/ControlPanel";
 import { fullscreenBodyAtom } from "./fullscreenElementAtom";
 import { Search } from "./Search/Search";
@@ -59,7 +60,7 @@ function FullscreenButton() {
       type="button"
       className={styles.tabButton}
       onClick={() => {
-        setFullscreen(!fullscreen);
+        setFullscreen(!fullscreen).catch(logError);
       }}
       title={fullscreen ? "Exit fullscreen" : "Fullscreen mode"}
     >

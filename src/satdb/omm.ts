@@ -1,5 +1,6 @@
 import { atom } from "jotai";
 
+import { logError } from "../logError";
 import { getDb, Omm, withDb } from "./db";
 import { daysToMs } from "./ms";
 
@@ -101,7 +102,7 @@ ommsAtom.onMount = (setAtom) => {
     setAtom(await withDb((db) => db.getAll("omm")));
 
     await scheduleNextSync();
-  })();
+  })().catch(logError);
 
   return () => {
     if (nextSyncTimeout !== undefined) {
