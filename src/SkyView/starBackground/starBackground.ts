@@ -10,6 +10,8 @@ import { radii } from "../scenePositions";
 import { observerGdAtom } from "../settings";
 import { timeAtom } from "../Time";
 import { Star, stars } from "./convertCatalogToJson";
+import fragmentShader from "./stars.fragment.glsl?raw";
+import vertexShader from "./stars.vertex.glsl?raw";
 
 /** Converts a star's right ascension (J2000) to radians. */
 function raToRadians(star: Star) {
@@ -122,38 +124,8 @@ export function makeStarBackground(store: Store) {
   const material = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    vertexShader: `
-      attribute float size;
-      attribute vec3 customColor;
-
-      varying vec3 vColor;
-
-      void main() {
-
-        vColor = customColor;
-
-        vec4 mvPosition = modelViewMatrix * vec4( position, 1.0 );
-
-        gl_PointSize = size * 4.0;
-
-        gl_Position = projectionMatrix * mvPosition;
-
-      }
-    `,
-    fragmentShader: `
-      varying vec3 vColor;
-
-      void main() {
-
-        vec2 centeredCoord = gl_PointCoord * 2.0 - 1.0;
-        float distSquared = dot(centeredCoord, centeredCoord);
-     
-        float alpha = 1.0 - smoothstep(0.3, 0.45, distSquared);
-
-        gl_FragColor = vec4(vColor, alpha);
-
-      }
-    `,
+    vertexShader,
+    fragmentShader,
   });
 
   const points = new Points(geometry, material);
