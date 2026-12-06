@@ -18,6 +18,11 @@ export const backgroundSettingAtom = atomWithStorage<BackgroundSetting>(
   "none",
 );
 
+export const starBrightnessAtom = atomWithStorage<number>(
+  localStoragePrefix + "star-brightness",
+  0.6,
+);
+
 export const viewControlModes = ["drag", "deviceOrientation"] as const;
 export type ViewControlMode = (typeof viewControlModes)[number];
 

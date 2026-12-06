@@ -1,10 +1,12 @@
 attribute float visualMagnitude;
-attribute vec3 customColor;
+attribute vec3 color;
+
+uniform float starBrightness;
 
 varying vec3 vColor;
 
 void main() {
-  vColor = customColor;
+  vColor = color * starBrightness;
 
   vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
 

@@ -11,7 +11,8 @@ import { Store } from "../jotai-types";
 import { lookAnglesToPosition } from "../lookAnglesToPosition";
 import { degToRad } from "../rotations";
 import { radii } from "../scenePositions";
-import { observerGdAtom } from "../settings";
+import { observerGdAtom, starBrightnessAtom } from "../settings";
+import { atomToUniform } from "./atomToUniform";
 import { blackBodyTemperatureToRgb } from "./blackBodyTemperatureToRgb";
 import { bMinusVToTemperatureKelvin } from "./bMinusVToTemperatureKelvin";
 import { Star, stars } from "./convertCatalogToJson";
@@ -63,17 +64,22 @@ export function makeStarBackground(store: Store) {
 
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
-  geometry.setAttribute("customColor", new Float32BufferAttribute(colors, 3));
+  geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
   geometry.setAttribute(
     "visualMagnitude",
     new Float32BufferAttribute(visualMagnitudes, 1),
   );
+
+  const starBrightness = atomToUniform(store, starBrightnessAtom);
 
   const material = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
     vertexShader,
     fragmentShader,
+    uniforms: {
+      starBrightness: starBrightness.uniform,
+    },
   });
 
   /** The root Object3D of the celestial sphere. */
@@ -98,6 +104,7 @@ export function makeStarBackground(store: Store) {
       );
     },
     dispose: () => {
+      starBrightness.dispose();
       root.geometry.dispose();
       root.material.dispose();
     },
