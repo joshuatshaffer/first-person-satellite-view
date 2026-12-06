@@ -6,6 +6,7 @@
   "scripts": {
     "prepare": "husky",
     "test": "vitest",
+    "typecheck": "tsc --noEmit -p ./tsconfig.app.json && tsc --noEmit -p ./tsconfig.node.json",
     "dev": "vike dev",
     "build": "vike build",
     "preview": "vike build && vike preview"

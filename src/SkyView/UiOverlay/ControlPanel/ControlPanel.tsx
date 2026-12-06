@@ -1,4 +1,5 @@
 import { BackgroundSettings } from "./BackgroundSettings";
+import { ClockSettings } from "./ClockSettings";
 import { ObserverPositionSettings } from "./ObserverPositionSettings";
 import { ViewControlSettings } from "./ViewControlSettings";
 
@@ -10,6 +11,7 @@ export function ControlPanel() {
       <div>Control Panel</div>
       <BackgroundSettings />
       <ViewControlSettings />
+      <ClockSettings />
       <ObserverPositionSettings />
     </div>
   );

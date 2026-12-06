@@ -1,9 +1,9 @@
 import { Atom } from "jotai";
 
+import { nowDateAtom } from "../clock";
 import { Store } from "../jotai-types";
 import { satelliteDefinitionsAtom } from "../SatelliteDefinitions";
 import { observerGdAtom } from "../settings";
-import { timeAtom } from "../Time";
 import type { Output, ToPositionsWorker } from "./worker";
 import PositionsWorker from "./worker?worker";
 
@@ -33,7 +33,7 @@ export function makeSatellitePositions(store: Store) {
     updateMessage.records = records;
   });
 
-  watchAtom(timeAtom, (nowDate) => {
+  watchAtom(nowDateAtom, (nowDate) => {
     updateMessage.nowDate = nowDate;
   });
 

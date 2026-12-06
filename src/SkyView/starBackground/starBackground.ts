@@ -6,12 +6,12 @@ import {
   ShaderMaterial,
 } from "three";
 
+import { nowDateAtom } from "../clock";
 import { Store } from "../jotai-types";
 import { lookAnglesToPosition } from "../lookAnglesToPosition";
 import { degToRad } from "../rotations";
 import { radii } from "../scenePositions";
 import { observerGdAtom } from "../settings";
-import { timeAtom } from "../Time";
 import { blackBodyTemperatureToRgb } from "./blackBodyTemperatureToRgb";
 import { bMinusVToTemperatureKelvin } from "./bMinusVToTemperatureKelvin";
 import { Star, stars } from "./convertCatalogToJson";
@@ -83,7 +83,7 @@ export function makeStarBackground(store: Store) {
     root,
     update: () => {
       const observerGd = store.get(observerGdAtom);
-      const nowDate = store.get(timeAtom);
+      const nowDate = store.get(nowDateAtom);
 
       // Rotate from equatorial coordinates (RA/Dec) into local horizon
       // coordinates for this observer and time.

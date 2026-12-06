@@ -4,6 +4,7 @@ import { CSS2DRenderer } from "three/addons/renderers/CSS2DRenderer.js";
 
 import { logError } from "../logError";
 import { clamp } from "./clamp";
+import { clockAtom, updateClock } from "./clock";
 import { makeDeviceOrientationControls } from "./DeviceOrientationControls";
 import { makeGrid } from "./grid/grid";
 import { makeInputs, PointerPosition } from "./inputs";
@@ -16,7 +17,6 @@ import { makeSatelliteOffscreenPointer } from "./SatelliteLabel/makeSatelliteOff
 import { makeSatellitePoints } from "./SatellitePoints";
 import { makeSatellitePositions } from "./SatellitePositions/SatellitePositions";
 import { backgroundSettingAtom, viewControlModeAtom } from "./settings";
-import { timeAtom } from "./Time";
 import { selectedSatelliteIdAtom } from "./urlAtom";
 
 const maxElevation = degToRad(90);
@@ -53,11 +53,19 @@ export function startSkyViewRenderer({
     dispose?: () => void;
   }>();
 
-  lifeCycleCallbacks.add({
-    update: () => {
-      store.set(timeAtom, new Date());
-    },
-  });
+  {
+    let previousTime = performance.now();
+    lifeCycleCallbacks.add({
+      update: () => {
+        const currentTime = performance.now();
+        const deltaTime = currentTime - previousTime;
+
+        store.set(clockAtom, (clock) => updateClock(clock, deltaTime));
+
+        previousTime = currentTime;
+      },
+    });
+  }
 
   {
     const stats = new Stats();
