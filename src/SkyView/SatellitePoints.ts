@@ -26,7 +26,7 @@ export function makeSatellitePoints(
   const points = new Points(
     new BufferGeometry(),
     new PointsMaterial({
-      size: 2,
+      size: 3,
       sizeAttenuation: false,
       vertexColors: true,
     }),
