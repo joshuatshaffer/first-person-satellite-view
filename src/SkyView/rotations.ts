@@ -11,13 +11,15 @@ export function radToDeg(rad: number) {
 type DeviceOrientation = Pick<
   DeviceOrientationEvent,
   "alpha" | "beta" | "gamma"
->;
+> & {
+  webkitCompassHeading?: number | undefined;
+};
 
 export function deviceOrientationToEuler(orientation: DeviceOrientation) {
   return new Euler(
     degToRad(orientation.beta ?? 0),
     degToRad(orientation.gamma ?? 0),
-    degToRad(orientation.alpha ?? 0),
+    degToRad(orientation.webkitCompassHeading ?? orientation.alpha ?? 0),
     "ZXY",
   );
 }

@@ -2,6 +2,11 @@ import { Camera } from "three";
 
 import { deviceOrientationToCameraQuaternion } from "./rotations";
 
+const eventName =
+  "ondeviceorientationabsolute" in window
+    ? "deviceorientationabsolute"
+    : "deviceorientation";
+
 // TODO: Support Safari and iOS with `webkitCompassHeading`.
 //       https://developer.apple.com/documentation/webkitjs/deviceorientationevent#1676398
 //
@@ -16,14 +21,11 @@ export function makeDeviceOrientationControls(camera: Camera) {
 
   return {
     enable: () => {
-      window.addEventListener("deviceorientationabsolute", onDeviceOrientation);
+      window.addEventListener(eventName, onDeviceOrientation);
     },
 
     disable: () => {
-      window.removeEventListener(
-        "deviceorientationabsolute",
-        onDeviceOrientation,
-      );
+      window.removeEventListener(eventName, onDeviceOrientation);
       deviceOrientation = undefined;
     },
 
