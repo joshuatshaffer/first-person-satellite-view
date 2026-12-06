@@ -140,6 +140,9 @@ importers:
         specifier: 0.6.33
         version: 0.6.33(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vike@0.4.271(react-streaming@0.4.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(srvx@1.0.8)(supports-color@8.1.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.104.0)(stylus@0.62.0(supports-color@8.1.1))(tsx@4.23.15)(yaml@2.9.0)))
     devDependencies:
+      '@rolldown/pluginutils':
+        specifier: 1.1.1
+        version: 1.1.1
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -159,13 +162,13 @@ importers:
         specifier: 6.3.1
         version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@8.1.1))(sass-embedded@1.108.2)(sass@1.104.0)(stylus@0.62.0(supports-color@8.1.1))(tsx@4.23.15)(yaml@2.9.0))
       husky:
-        specifier: ^9.1.7
+        specifier: 9.1.7
         version: 9.1.7
       knip:
         specifier: 6.51.1
         version: 6.51.1
       lint-staged:
-        specifier: ^17.6.3
+        specifier: 17.6.3
         version: 17.6.3
       oxfmt:
         specifier: 0.81.0
@@ -174,7 +177,7 @@ importers:
         specifier: 1.96.0
         version: 1.96.0(oxlint-tsgolint@7.0.2009)
       oxlint-tsgolint:
-        specifier: ^7.0.2009
+        specifier: 7.0.2009
         version: 7.0.2009
       sass-embedded:
         specifier: 1.108.2

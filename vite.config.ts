@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import vike from "vike/plugin";
 import { defineConfig } from "vite";
 
+import { buildInfoPlugin } from "./tools/buildInfoPlugin";
+
 // https://vitejs.dev/config/
 export default defineConfig({
   clearScreen: false,
@@ -15,6 +17,7 @@ export default defineConfig({
       domains: ["192.168.0.227"],
       certDir: ".devServer/cert",
     }),
+    buildInfoPlugin(),
   ],
   base: "/first-person-satellite-view/",
 

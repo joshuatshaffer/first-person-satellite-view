@@ -1,3 +1,10 @@
+import {
+  buildDate,
+  buildUrl,
+  commitUrl,
+  commitAbbrevHash,
+} from "virtual:build-info";
+
 import { BackgroundSettings } from "./BackgroundSettings";
 import { ClockSettings } from "./ClockSettings";
 import { ObserverPositionSettings } from "./ObserverPositionSettings";
@@ -13,6 +20,10 @@ export function ControlPanel() {
       <ViewControlSettings />
       <ClockSettings />
       <ObserverPositionSettings />
+      <div>
+        Built at <a href={buildUrl}>{buildDate}</a> from{" "}
+        <a href={commitUrl}>{commitAbbrevHash}</a>
+      </div>
     </div>
   );
 }
