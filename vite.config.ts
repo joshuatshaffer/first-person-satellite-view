@@ -19,7 +19,7 @@ export default defineConfig({
     }),
     buildInfoPlugin(),
   ],
-  base: "/first-person-satellite-view/",
+  base: "/satellites/",
 
   build: {
     // This code is open-source, so we might as well expose sourcemaps.
